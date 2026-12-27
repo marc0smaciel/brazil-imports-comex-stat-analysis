@@ -1,7 +1,9 @@
 -- ============================================================
 -- Medidas DAX — Dashboard Importações Brasileiras Cap. 85 (Power BI)
--- Tabelas esperadas: imp_pais_uf, imp_via, imp_ncm
--- Fonte: Comex Stat / MDIC (dados oficiais, 2021-2025)
+-- Tabelas esperadas: imp_pais_uf, imp_via, imp_ncm, imp_via_ncm,
+--                    imp_paineis_solares
+-- Fonte: Comex Stat / MDIC (dados oficiais, 2021-2025). Valores FOB.
+-- Nota: UF = domicílio fiscal do importador (critério do Comex Stat).
 -- ============================================================
 
 Total FOB (US$) =
@@ -47,3 +49,16 @@ DIVIDE (
 -- FOB por código NCM (tabela imp_ncm)
 FOB por NCM =
 SUM ( imp_ncm[fob_usd] )
+
+-- Painéis solares — série combinada pós-quebra de código SH2022
+-- (85414300 a partir de 2022 + 85414032 em 2021/transição; tabela
+-- imp_paineis_solares já traz a série somada por ano)
+FOB Painéis Solares (combinado) =
+SUM ( imp_paineis_solares[fob_usd] )
+
+Share Painéis Solares % =
+DIVIDE ( [FOB Painéis Solares (combinado)], [Total FOB (US$)] )
+
+-- FOB aéreo por código NCM (tabela imp_via_ncm)
+FOB Aéreo por NCM =
+CALCULATE ( SUM ( imp_via_ncm[fob_usd] ), imp_via_ncm[via_transporte] = "AEREA" )
