@@ -4,6 +4,11 @@
 --                    imp_paineis_solares, imp_partes_telefonia
 -- Fonte: Comex Stat / MDIC (dados oficiais, 2021-2025). Valores FOB.
 -- Nota: UF = domicílio fiscal do importador (critério do Comex Stat).
+-- IMPORTANTE na importação: defina a coluna de código NCM
+-- (imp_ncm[ncm_codigo], imp_via_ncm[ncm_codigo]) como tipo TEXTO no
+-- Power Query. As medidas abaixo comparam o código com texto
+-- ("85414300", "85414032", "85177900", "85177099"); se a coluna for
+-- importada como número, essas medidas quebram.
 -- ============================================================
 
 Total FOB (US$) =
@@ -36,7 +41,9 @@ DIVIDE ( [FOB China], [Total FOB (US$)] )
 -- que não significa nada. Com a guarda, o YoY só é calculado quando
 -- exatamente UM ano está selecionado no filtro/página.
 FOB Ano Anterior =
-CALCULATE ( [Total FOB (US$)], imp_pais_uf[year] = MAX ( imp_pais_uf[year] ) - 1 )
+VAR AnoAtual = MAX ( imp_pais_uf[year] )
+RETURN
+    CALCULATE ( [Total FOB (US$)], imp_pais_uf[year] = AnoAtual - 1 )
 
 Crescimento YoY % =
 IF (

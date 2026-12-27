@@ -56,6 +56,14 @@ python3 pipeline.py        # re-extracts from the API and rebuilds everything
 sqlite3 comex_stat_cap85.db < consultas.sql
 ```
 
+## Using in Power BI
+
+Import the tables, create the measures from `medidas_dax.txt`, and set the
+NCM code columns (`ncm_codigo`) to the **Text** data type in Power Query —
+the DAX measures compare them against text values (`"85414300"`,
+`"85414032"`, `"85177900"`, `"85177099"`), so the measures break if the
+column is imported as a number.
+
 ## Notes
 
 - \* In Comex Stat import data, the state (UF) is the **fiscal domicile of
