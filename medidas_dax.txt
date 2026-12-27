@@ -1,0 +1,49 @@
+-- ============================================================
+-- Medidas DAX — Dashboard Importações Brasileiras Cap. 85 (Power BI)
+-- Tabelas esperadas: imp_pais_uf, imp_via, imp_ncm
+-- Fonte: Comex Stat / MDIC (dados oficiais, 2021-2025)
+-- ============================================================
+
+Total FOB (US$) =
+SUM ( imp_pais_uf[fob_usd] )
+
+Total Peso (kg) =
+SUM ( imp_pais_uf[peso_kg] )
+
+Preço Médio (US$/kg) =
+DIVIDE ( [Total FOB (US$)], [Total Peso (kg)] )
+
+-- Participação do país de origem selecionado no total
+Share País % =
+DIVIDE (
+    [Total FOB (US$)],
+    CALCULATE ( [Total FOB (US$)], ALL ( imp_pais_uf[pais_origem] ) )
+)
+
+-- Participação da China (maior origem do capítulo 85)
+FOB China =
+CALCULATE ( [Total FOB (US$)], imp_pais_uf[pais_origem] = "China" )
+
+Share China % =
+DIVIDE ( [FOB China], [Total FOB (US$)] )
+
+-- Crescimento ano a ano do FOB
+FOB Ano Anterior =
+CALCULATE ( [Total FOB (US$)], imp_pais_uf[year] = MAX ( imp_pais_uf[year] ) - 1 )
+
+Crescimento YoY % =
+DIVIDE ( [Total FOB (US$)] - [FOB Ano Anterior], [FOB Ano Anterior] )
+
+-- FOB por via de transporte (tabela imp_via)
+FOB por Via =
+SUM ( imp_via[fob_usd] )
+
+Share Via % =
+DIVIDE (
+    [FOB por Via],
+    CALCULATE ( [FOB por Via], ALL ( imp_via[via_transporte] ) )
+)
+
+-- FOB por código NCM (tabela imp_ncm)
+FOB por NCM =
+SUM ( imp_ncm[fob_usd] )
