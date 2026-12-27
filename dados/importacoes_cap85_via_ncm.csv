@@ -1,7 +1,7 @@
 year,via_transporte,ncm_codigo,ncm_descricao,fob_usd,peso_kg
 2025,AEREA,85423120,"Processadores e controladores, mesmo combinados com memórias, conversores, circuitos lógicos, amplificadores, circuitos temporizadores e de sincronização, ou outros circuitos, montados, próprios para montagem em superfície (SMD - Surface Mounted Device)",1850462918.0,201084.0
 2025,AEREA,85177900,"Outras partes de aparelhos telefônicos, incluindo smartphones e aparelhos para redes celulares ou redes sem fio",1589536540.0,6070941.0
-2025,MARITIMA,85249100,"Outros suportes gravados, para reprodução de fenômeno diferente de som ou imagem",1576764870.0,66070783.0
+2025,MARITIMA,85249100,Módulos de tela plana de cristal líquido (LCD),1576764870.0,66070783.0
 2025,MARITIMA,85414300,Células fotovoltaicas montadas em módulos ou em painéis,1557923075.0,1011116025.0
 2025,AEREA,85423939,Outros circuitos integrados monolíticos,934876487.0,307983.0
 2025,AEREA,85423190,Outros circuitos integrados,724906317.0,951737.0
@@ -94,7 +94,7 @@ year,via_transporte,ncm_codigo,ncm_descricao,fob_usd,peso_kg
 2025,AEREA,85183000,"Fones de ouvido, mesmo combinados com um microfone, e conjuntos ou sortidos constituídos por um microfone e um ou mais alto-falantes (altifalantes)",62151107.0,263380.0
 2025,MARITIMA,85258919,Outras câmeras de televisão,62025457.0,1765477.0
 2025,MARITIMA,85044029,"Outros retificadores, exceto carregadores de acumuladores",60743698.0,4110812.0
-2025,AEREA,85249100,"Outros suportes gravados, para reprodução de fenômeno diferente de som ou imagem",60664258.0,598055.0
+2025,AEREA,85249100,Módulos de tela plana de cristal líquido (LCD),60664258.0,598055.0
 2025,AEREA,85044090,Outros conversores elétricos estáticos,60130098.0,524518.0
 2025,MARITIMA,85012000,"Motores universais de potência superior a 37,5 W, elétricos",60018365.0,12746322.0
 2025,MARITIMA,85369040,"Conectores para circuito impresso, para uma tensão não superior a 1.000 V",59115366.0,1639854.0
@@ -756,7 +756,7 @@ year,via_transporte,ncm_codigo,ncm_descricao,fob_usd,peso_kg
 2025,MARITIMA,85299011,"Gabinetes e bastidores, de aparelhos transmissores e receptores",769165.0,29068.0
 2025,MARITIMA,85075020,"Acumuladores elétricos de niquel-hidreto metálico De tensão igual a 1,2 V, cilíndricos do tipo HR03 (AAA)",768240.0,44459.0
 2025,MARITIMA,85064010,"Pilhas e baterias de pilhas, de óxido de prata, com volume exterior não superior a 300 cm3",756976.0,46577.0
-2025,RODOVIARIA,85249100,"Outros suportes gravados, para reprodução de fenômeno diferente de som ou imagem",744334.0,13564.0
+2025,RODOVIARIA,85249100,Módulos de tela plana de cristal líquido (LCD),744334.0,13564.0
 2025,MARITIMA,85152900,Outras máquinas e aparelhos para soldar metais por resistência,741899.0,135373.0
 2025,AEREA,85322910,Outros condensadores fixos elétricos para montagem em superfície,739152.0,4570.0
 2025,MARITIMA,85079010,Separadores para acumuladores elétricos,731353.0,158850.0
@@ -1701,7 +1701,7 @@ year,via_transporte,ncm_codigo,ncm_descricao,fob_usd,peso_kg
 2024,MARITIMA,85414300,Células fotovoltaicas montadas em módulos ou em painéis,2616676321.0,1237950195.0
 2024,AEREA,85423120,"Processadores e controladores, mesmo combinados com memórias, conversores, circuitos lógicos, amplificadores, circuitos temporizadores e de sincronização, ou outros circuitos, montados, próprios para montagem em superfície (SMD - Surface Mounted Device)",2050162275.0,283165.0
 2024,AEREA,85177900,"Outras partes de aparelhos telefônicos, incluindo smartphones e aparelhos para redes celulares ou redes sem fio",1815307230.0,7549794.0
-2024,MARITIMA,85249100,"Outros suportes gravados, para reprodução de fenômeno diferente de som ou imagem",1599535456.0,62603360.0
+2024,MARITIMA,85249100,Módulos de tela plana de cristal líquido (LCD),1599535456.0,62603360.0
 2024,AEREA,85423939,Outros circuitos integrados monolíticos,966644332.0,331745.0
 2024,MARITIMA,85044090,Outros conversores elétricos estáticos,825119509.0,31706320.0
 2024,AEREA,85423190,Outros circuitos integrados,709494701.0,866533.0
@@ -1784,7 +1784,7 @@ year,via_transporte,ncm_codigo,ncm_descricao,fob_usd,peso_kg
 2024,AEREA,85423931,"Circuitos do tipo chipset, montados, próprios para montagem em superfície (SMD - Surface Mounted Device)",65054470.0,8939.0
 2024,MARITIMA,85446000,Outros condutores elétricos para tensão > 1000 v,64640657.0,8232343.0
 2024,MARITIMA,85023900,Outros grupos eletrogêneos,63798143.0,1940935.0
-2024,AEREA,85249100,"Outros suportes gravados, para reprodução de fenômeno diferente de som ou imagem",63327847.0,616785.0
+2024,AEREA,85249100,Módulos de tela plana de cristal líquido (LCD),63327847.0,616785.0
 2024,MARITIMA,85340051,"Circuitos impressos multicamadas, com isolante de resina epóxida e tecido de fibra de vidro",62018875.0,1641104.0
 2024,AEREA,85044090,Outros conversores elétricos estáticos,59737374.0,626757.0
 2024,MARITIMA,85369040,"Conectores para circuito impresso, para uma tensão não superior a 1.000 V",59599540.0,1851786.0
@@ -3329,7 +3329,7 @@ year,via_transporte,ncm_codigo,ncm_descricao,fob_usd,peso_kg
 2023,MARITIMA,85414300,Células fotovoltaicas montadas em módulos ou em painéis,3846574490.0,989236964.0
 2023,AEREA,85423120,"Processadores e controladores, mesmo combinados com memórias, conversores, circuitos lógicos, amplificadores, circuitos temporizadores e de sincronização, ou outros circuitos, montados, próprios para montagem em superfície (SMD - Surface Mounted Device)",1948760401.0,319458.0
 2023,AEREA,85177900,"Outras partes de aparelhos telefônicos, incluindo smartphones e aparelhos para redes celulares ou redes sem fio",1764917109.0,7107218.0
-2023,MARITIMA,85249100,"Outros suportes gravados, para reprodução de fenômeno diferente de som ou imagem",1061565537.0,45708376.0
+2023,MARITIMA,85249100,Módulos de tela plana de cristal líquido (LCD),1061565537.0,45708376.0
 2023,AEREA,85423939,Outros circuitos integrados monolíticos,824943482.0,287306.0
 2023,MARITIMA,85044090,Outros conversores elétricos estáticos,686733553.0,21449378.0
 2023,AEREA,85423190,Outros circuitos integrados,611346607.0,665275.0
@@ -3441,7 +3441,7 @@ year,via_transporte,ncm_codigo,ncm_descricao,fob_usd,peso_kg
 2023,MARITIMA,85163200,"Outros aparelhos para arranjos do cabelo, eletrotérmico, uso doméstico",41132906.0,3773249.0
 2023,AEREA,85444900,Outros condutores elétricos para tensão <= 80 v,41011788.0,843416.0
 2023,AEREA,85258929,Outras câmeras fotográficas digitais e câmeras de vídeo,40987639.0,144758.0
-2023,AEREA,85249100,"Outros suportes gravados, para reprodução de fenômeno diferente de som ou imagem",40917343.0,353292.0
+2023,AEREA,85249100,Módulos de tela plana de cristal líquido (LCD),40917343.0,353292.0
 2023,MARITIMA,85075090,Outros acumuladores elétricos de niquel-hidreto metálico,40221672.0,1687170.0
 2023,MARITIMA,85011029,"Outros motores elétricos de corrente alternada, de potência não superior a 37,5 W",40046845.0,7475499.0
 2023,MARITIMA,85352100,"Disjuntores, para uma tensão inferior a 72,5 kV",40025778.0,1646903.0
@@ -4928,7 +4928,7 @@ year,via_transporte,ncm_codigo,ncm_descricao,fob_usd,peso_kg
 2022,AEREA,85423939,Outros circuitos integrados monolíticos,927556790.0,383529.0
 2022,MARITIMA,85299020,"Outras partes para aparelhos receptores de radiodifusão, televisão, etc.",920451592.0,49397957.0
 2022,MARITIMA,85044090,Outros conversores elétricos estáticos,883608715.0,28362098.0
-2022,MARITIMA,85249100,"Outros suportes gravados, para reprodução de fenômeno diferente de som ou imagem",737865810.0,28704234.0
+2022,MARITIMA,85249100,Módulos de tela plana de cristal líquido (LCD),737865810.0,28704234.0
 2022,AEREA,85423190,Outros circuitos integrados,666262381.0,625218.0
 2022,AEREA,85423229,Outras memórias digitais montadas,642723415.0,49462.0
 2022,AEREA,85177099,Outras partes para aparelhos de telefonia/telegrafia,536370756.0,1940342.0
@@ -5050,7 +5050,7 @@ year,via_transporte,ncm_codigo,ncm_descricao,fob_usd,peso_kg
 2022,MARITIMA,85352100,"Disjuntores, para uma tensão inferior a 72,5 kV",35451860.0,1660114.0
 2022,MARITIMA,85423221,"Memórias, montadas, próprias para montagem em superfície (SMD - Surface Mounted Device), dos tipos RAM estáticas (SRAM) com tempo de acesso inferior ou igual a 25 ns, EPROM, EEPROM, PROM, ROM e FLASH",34412242.0,27144.0
 2022,AEREA,85030090,"Partes de outros motores/geradores/grupos eletrogeradores, etc.",34186251.0,620297.0
-2022,AEREA,85249100,"Outros suportes gravados, para reprodução de fenômeno diferente de som ou imagem",33985423.0,332315.0
+2022,AEREA,85249100,Módulos de tela plana de cristal líquido (LCD),33985423.0,332315.0
 2022,MARITIMA,85322200,"Condensador fixo eletrolítico, de alumínio",33168547.0,1574129.0
 2022,AEREA,85176262,Aparelhos emissores com receptor incorporado de tecnologia celular,32487468.0,106454.0
 2022,MARITIMA,85312000,Painéis indicadores com dispositivos de cristais líquidos (LCD) ou de diodos emissores de luz (LED),32443223.0,1577830.0

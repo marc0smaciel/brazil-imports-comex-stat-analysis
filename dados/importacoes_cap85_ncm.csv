@@ -1,7 +1,7 @@
 year,ncm_codigo,ncm_descricao,fob_usd,peso_kg
 2025,85423120,"Processadores e controladores, mesmo combinados com memórias, conversores, circuitos lógicos, amplificadores, circuitos temporizadores e de sincronização, ou outros circuitos, montados, próprios para montagem em superfície (SMD - Surface Mounted Device)",2044208526.0,469780.0
 2025,85177900,"Outras partes de aparelhos telefônicos, incluindo smartphones e aparelhos para redes celulares ou redes sem fio",1810826433.0,14803538.0
-2025,85249100,"Outros suportes gravados, para reprodução de fenômeno diferente de som ou imagem",1638173462.0,66682402.0
+2025,85249100,Módulos de tela plana de cristal líquido (LCD),1638173462.0,66682402.0
 2025,85414300,Células fotovoltaicas montadas em módulos ou em painéis,1558783195.0,1011131229.0
 2025,85423939,Outros circuitos integrados monolíticos,1052475385.0,533293.0
 2025,85423190,Outros circuitos integrados,796338863.0,1370312.0
@@ -630,7 +630,7 @@ year,ncm_codigo,ncm_descricao,fob_usd,peso_kg
 2024,85414300,Células fotovoltaicas montadas em módulos ou em painéis,2617335892.0,1237972436.0
 2024,85423120,"Processadores e controladores, mesmo combinados com memórias, conversores, circuitos lógicos, amplificadores, circuitos temporizadores e de sincronização, ou outros circuitos, montados, próprios para montagem em superfície (SMD - Surface Mounted Device)",2253187760.0,531964.0
 2024,85177900,"Outras partes de aparelhos telefônicos, incluindo smartphones e aparelhos para redes celulares ou redes sem fio",2022854277.0,15483510.0
-2024,85249100,"Outros suportes gravados, para reprodução de fenômeno diferente de som ou imagem",1662863303.0,63220145.0
+2024,85249100,Módulos de tela plana de cristal líquido (LCD),1662863303.0,63220145.0
 2024,85423939,Outros circuitos integrados monolíticos,1120124392.0,661392.0
 2024,85044090,Outros conversores elétricos estáticos,884887236.0,32333708.0
 2024,85423190,Outros circuitos integrados,746029552.0,1099428.0
@@ -1258,7 +1258,7 @@ year,ncm_codigo,ncm_descricao,fob_usd,peso_kg
 2023,85414300,Células fotovoltaicas montadas em módulos ou em painéis,3846769906.0,989251830.0
 2023,85423120,"Processadores e controladores, mesmo combinados com memórias, conversores, circuitos lógicos, amplificadores, circuitos temporizadores e de sincronização, ou outros circuitos, montados, próprios para montagem em superfície (SMD - Surface Mounted Device)",2116059513.0,427878.0
 2023,85177900,"Outras partes de aparelhos telefônicos, incluindo smartphones e aparelhos para redes celulares ou redes sem fio",1943803318.0,12557234.0
-2023,85249100,"Outros suportes gravados, para reprodução de fenômeno diferente de som ou imagem",1102482880.0,46061668.0
+2023,85249100,Módulos de tela plana de cristal líquido (LCD),1102482880.0,46061668.0
 2023,85423939,Outros circuitos integrados monolíticos,939642753.0,489909.0
 2023,85044090,Outros conversores elétricos estáticos,755385489.0,22291828.0
 2023,85423190,Outros circuitos integrados,638321174.0,806280.0
@@ -1888,7 +1888,7 @@ year,ncm_codigo,ncm_descricao,fob_usd,peso_kg
 2022,85423939,Outros circuitos integrados monolíticos,1028114361.0,553013.0
 2022,85299020,"Outras partes para aparelhos receptores de radiodifusão, televisão, etc.",982998544.0,50120097.0
 2022,85044090,Outros conversores elétricos estáticos,950205794.0,29373155.0
-2022,85249100,"Outros suportes gravados, para reprodução de fenômeno diferente de som ou imagem",771851233.0,29036549.0
+2022,85249100,Módulos de tela plana de cristal líquido (LCD),771851233.0,29036549.0
 2022,85423190,Outros circuitos integrados,688107110.0,779645.0
 2022,85423229,Outras memórias digitais montadas,660563288.0,59602.0
 2022,85177099,Outras partes para aparelhos de telefonia/telegrafia,575386525.0,3107257.0
