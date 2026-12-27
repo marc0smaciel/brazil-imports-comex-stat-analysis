@@ -5,8 +5,9 @@ Pipeline ETL — Brazil Imports Analysis (Comex Stat / MDIC)
 Extract : Official Comex Stat API (api-comexstat.mdic.gov.br), flow = import,
           NCM chapter 85 (electrical machinery & electronics), 2021-2025.
 Transform: tidy tables by (year, country, state), (year, transport mode),
-          (year, NCM code) and (year, transport mode, NCM code), plus a
-          combined solar-panel series (see note below).
+          (year, NCM code) and (year, transport mode, NCM code), plus two
+          combined series that fix SH2022 code breaks (solar panels and
+          telephone parts — see notes below).
 Load    : SQLite database + CSV/XLSX tidy files in ./dados
 
 Run:  python3 pipeline.py
@@ -31,6 +32,23 @@ CHAPTER = 85
 # 85414032; from 2022 under 85414300 (both codes coexist in the 2022
 # transition year). A 2021-2025 series for "solar panels" must SUM both.
 SOLAR_CODES = ["85414300", "85414032"]  # API returns coNcm as string
+
+# Telephone parts had the same kind of SH2022 code break: until 2021 the
+# bulk of phone parts was classified under 85177099; from 2022 the successor
+# code is 85177900. A 2021-2025 series for "telephone parts" must SUM both.
+TEL_PARTS_CODES = ["85177900", "85177099"]
+
+# The Comex Stat API still returns the PRE-SH2022 description text for
+# 85249100 ("Outros suportes gravados, para reprodução de fenômeno
+# diferente de som ou imagem" — the old recorded-media heading). In the
+# SH2022 revision, heading 8524 was redefined as flat panel display
+# modules and 8524.91 covers liquid crystal display (LCD) modules, which
+# is also consistent with the data (the code only appears from 2022 on).
+# The tidy outputs therefore use the SH2022 label below; the raw API
+# JSONs in ./dados keep the original text for audit.
+NCM_LABEL_OVERRIDES = {
+    "85249100": "Módulos de tela plana de cristal líquido (LCD)",
+}
 
 
 def fetch(details, name):
@@ -91,6 +109,19 @@ def main():
                  "metricFOB": "fob_usd", "metricKG": "peso_kg"}
     )[["year", "via_transporte", "ncm_codigo", "ncm_descricao", "fob_usd", "peso_kg"]]
 
+    # SH2022 label overrides (see NCM_LABEL_OVERRIDES note above)
+    for df in (ncm, via_ncm):
+        mask = df["ncm_codigo"].isin(NCM_LABEL_OVERRIDES)
+        df.loc[mask, "ncm_descricao"] = df.loc[mask, "ncm_codigo"].map(NCM_LABEL_OVERRIDES)
+
+    # Consistency check: the four extractions are different breakdowns of
+    # the SAME universe (chapter 85 imports, 2021-2025), so their FOB and
+    # weight totals must coincide.
+    totais_fob = [t["fob_usd"].sum() for t in (pais_uf, via, ncm, via_ncm)]
+    totais_kg = [t["peso_kg"].sum() for t in (pais_uf, via, ncm, via_ncm)]
+    assert max(totais_fob) - min(totais_fob) < 1.0, f"Totais FOB divergem: {totais_fob}"
+    assert max(totais_kg) - min(totais_kg) < 1.0, f"Totais de peso divergem: {totais_kg}"
+
     # Combined solar-panel series: SH2022 code break (85414032 -> 85414300)
     paineis_solares = (
         ncm[ncm["ncm_codigo"].isin(SOLAR_CODES)]
@@ -99,18 +130,28 @@ def main():
     )
     paineis_solares.insert(1, "serie", "paineis_solares_85414300+85414032")
 
+    # Combined telephone-parts series: SH2022 code break (85177099 -> 85177900)
+    partes_telefonia = (
+        ncm[ncm["ncm_codigo"].isin(TEL_PARTS_CODES)]
+        .groupby("year", as_index=False)[["fob_usd", "peso_kg"]]
+        .sum()
+    )
+    partes_telefonia.insert(1, "serie", "partes_telefonia_85177900+85177099")
+
     # ---- Load ---------------------------------------------------------
     pais_uf.to_csv(DADOS / "importacoes_cap85_pais_uf.csv", index=False)
     via.to_csv(DADOS / "importacoes_cap85_via.csv", index=False)
     ncm.to_csv(DADOS / "importacoes_cap85_ncm.csv", index=False)
     via_ncm.to_csv(DADOS / "importacoes_cap85_via_ncm.csv", index=False)
     paineis_solares.to_csv(DADOS / "importacoes_cap85_paineis_solares.csv", index=False)
+    partes_telefonia.to_csv(DADOS / "importacoes_cap85_partes_telefonia.csv", index=False)
     with pd.ExcelWriter(DADOS / "base_importacoes_cap85.xlsx") as xw:
         pais_uf.to_excel(xw, sheet_name="pais_uf", index=False)
         via.to_excel(xw, sheet_name="via", index=False)
         ncm.to_excel(xw, sheet_name="ncm", index=False)
         via_ncm.to_excel(xw, sheet_name="via_ncm", index=False)
         paineis_solares.to_excel(xw, sheet_name="paineis_solares", index=False)
+        partes_telefonia.to_excel(xw, sheet_name="partes_telefonia", index=False)
 
     db = BASE / "comex_stat_cap85.db"
     if db.exists():
@@ -121,6 +162,7 @@ def main():
     ncm.to_sql("imp_ncm", con, index=False)
     via_ncm.to_sql("imp_via_ncm", con, index=False)
     paineis_solares.to_sql("imp_paineis_solares", con, index=False)
+    partes_telefonia.to_sql("imp_partes_telefonia", con, index=False)
     con.close()
 
     # ---- KPIs ---------------------------------------------------------
@@ -142,10 +184,18 @@ def main():
     print("\nPainéis solares — série combinada (85414300 + 85414032):")
     print(paineis_solares.to_string(index=False))
     solar_total = paineis_solares["fob_usd"].sum()
-    top_single = ncm.groupby("ncm_codigo")["fob_usd"].sum().max()
+    # Compare the combined series against the largest individual code
+    # OUTSIDE the series itself (comparing against a group that includes
+    # 85414300 would be tautological).
+    fora_serie = ncm[~ncm["ncm_codigo"].isin(SOLAR_CODES)].groupby("ncm_codigo")["fob_usd"].sum()
+    top_single = fora_serie.max()
+    top_single_code = fora_serie.idxmax()
     print(f"Total combinado painéis solares: US$ {solar_total:,.0f}")
-    print(f"Maior NCM individual do capítulo: US$ {top_single:,.0f} "
-          f"-> painéis solares seguem nº 1: {solar_total > top_single}")
+    print(f"Maior NCM individual fora da série solar: {top_single_code} "
+          f"US$ {top_single:,.0f} -> painéis solares seguem nº 1: {solar_total > top_single}")
+    print("\nPartes de telefonia — série combinada (85177900 + 85177099):")
+    print(partes_telefonia.to_string(index=False))
+    print(f"Total combinado partes de telefonia: US$ {partes_telefonia['fob_usd'].sum():,.0f}")
     print("\nTop 5 NCM da via AÉREA (FOB e % do total aéreo):")
     aereo = via_ncm[via_ncm["via_transporte"] == "AEREA"]
     total_aereo = aereo["fob_usd"].sum()

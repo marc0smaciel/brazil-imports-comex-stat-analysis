@@ -1,7 +1,7 @@
 -- ============================================================
 -- Medidas DAX — Dashboard Importações Brasileiras Cap. 85 (Power BI)
 -- Tabelas esperadas: imp_pais_uf, imp_via, imp_ncm, imp_via_ncm,
---                    imp_paineis_solares
+--                    imp_paineis_solares, imp_partes_telefonia
 -- Fonte: Comex Stat / MDIC (dados oficiais, 2021-2025). Valores FOB.
 -- Nota: UF = domicílio fiscal do importador (critério do Comex Stat).
 -- ============================================================
@@ -30,11 +30,19 @@ Share China % =
 DIVIDE ( [FOB China], [Total FOB (US$)] )
 
 -- Crescimento ano a ano do FOB
+-- A guarda HASONEVALUE é obrigatória: sem ela, num card sem ano
+-- selecionado a medida comparava o total de 2021-2025 (US$ 149,0 bi) com
+-- o FOB de 2024 (US$ 31,0 bi) e exibia um "crescimento" de +380,7%,
+-- que não significa nada. Com a guarda, o YoY só é calculado quando
+-- exatamente UM ano está selecionado no filtro/página.
 FOB Ano Anterior =
 CALCULATE ( [Total FOB (US$)], imp_pais_uf[year] = MAX ( imp_pais_uf[year] ) - 1 )
 
 Crescimento YoY % =
-DIVIDE ( [Total FOB (US$)] - [FOB Ano Anterior], [FOB Ano Anterior] )
+IF (
+    HASONEVALUE ( imp_pais_uf[year] ),
+    DIVIDE ( [Total FOB (US$)] - [FOB Ano Anterior], [FOB Ano Anterior] )
+)
 
 -- FOB por via de transporte (tabela imp_via)
 FOB por Via =
@@ -56,8 +64,42 @@ SUM ( imp_ncm[fob_usd] )
 FOB Painéis Solares (combinado) =
 SUM ( imp_paineis_solares[fob_usd] )
 
-Share Painéis Solares % =
+-- LIMITAÇÃO da versão entre tabelas: imp_paineis_solares e imp_pais_uf
+-- não compartilham uma tabela de dimensão de ano relacionada no modelo,
+-- então um filtro de ano aplicado sobre uma delas NÃO se propaga para a
+-- outra. Sem filtro de ano, o share está correto (15,49 / 149,0 = 10,4%);
+-- COM um ano selecionado, numerador e denominador ficariam em escopos
+-- diferentes e o percentual sairia errado. Por isso o share oficial é o
+-- da medida seguinte, calculado dentro de UMA tabela só (imp_ncm).
+Share Painéis Solares % (entre tabelas — só sem filtro de ano) =
 DIVIDE ( [FOB Painéis Solares (combinado)], [Total FOB (US$)] )
+
+-- Share de painéis solares calculado dentro da imp_ncm (numerador e
+-- denominador na mesma tabela => responde corretamente ao filtro de ano)
+FOB Painéis Solares (via imp_ncm) =
+CALCULATE (
+    [FOB por NCM],
+    imp_ncm[ncm_codigo] IN { "85414300", "85414032" }
+)
+
+Share Painéis Solares % =
+DIVIDE ( [FOB Painéis Solares (via imp_ncm)], [FOB por NCM] )
+
+-- Partes de telefonia — série combinada pós-quebra de código SH2022
+-- (85177099 até 2021 + 85177900 a partir de 2022; US$ 10,17 bi no
+-- período, 3º item do capítulo). Mesmo padrão dos painéis solares:
+-- share calculado dentro da imp_ncm, válido com ou sem filtro de ano.
+FOB Partes Telefonia (combinado) =
+SUM ( imp_partes_telefonia[fob_usd] )
+
+FOB Partes Telefonia (via imp_ncm) =
+CALCULATE (
+    [FOB por NCM],
+    imp_ncm[ncm_codigo] IN { "85177900", "85177099" }
+)
+
+Share Partes Telefonia % =
+DIVIDE ( [FOB Partes Telefonia (via imp_ncm)], [FOB por NCM] )
 
 -- FOB aéreo por código NCM (tabela imp_via_ncm)
 FOB Aéreo por NCM =

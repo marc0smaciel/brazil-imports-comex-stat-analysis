@@ -6,6 +6,7 @@
 --          imp_ncm     (year, ncm_codigo, ncm_descricao, fob_usd, peso_kg)
 --          imp_via_ncm (year, via_transporte, ncm_codigo, ncm_descricao, fob_usd, peso_kg)
 --          imp_paineis_solares (year, serie, fob_usd, peso_kg)
+--          imp_partes_telefonia (year, serie, fob_usd, peso_kg)
 -- Recorte: importações brasileiras, capítulo NCM 85, 2021-2025. Valores FOB.
 -- Nota: na importação, a UF do Comex Stat é a do DOMICÍLIO FISCAL do
 -- importador, não a do local de desembarque/entrada da mercadoria.
@@ -65,6 +66,12 @@ GROUP BY via_transporte
 ORDER BY SUM(fob_usd) DESC;
 
 -- 8) Top 10 códigos NCM por FOB no período
+-- ATENÇÃO: ranking por código INDIVIDUAL — diverge de propósito do
+-- dashboard, que trata painéis solares como item único somando os dois
+-- códigos da quebra SH2022 (85414300 + 85414032 = US$ 15,49 bi, consulta
+-- 10). Aqui o 85414300 aparece sozinho (US$ 11,63 bi). O mesmo vale para
+-- partes de telefonia, divididas entre 85177900 e 85177099 (série
+-- combinada na consulta 13).
 SELECT ncm_codigo, substr(ncm_descricao, 1, 80) AS descricao,
        ROUND(SUM(fob_usd) / 1e9, 2) AS fob_bi_usd
 FROM imp_ncm
@@ -73,6 +80,8 @@ ORDER BY SUM(fob_usd) DESC
 LIMIT 10;
 
 -- 9) Preço médio implícito (US$/kg) dos 5 principais NCMs
+-- Também por código INDIVIDUAL (mesma ressalva da consulta 8): os painéis
+-- solares entram só pelo 85414300, sem somar o 85414032.
 SELECT ncm_codigo,
        ROUND(SUM(fob_usd) / SUM(peso_kg), 2) AS usd_por_kg
 FROM imp_ncm
@@ -89,8 +98,10 @@ FROM imp_ncm
 WHERE ncm_codigo IN ('85414300', '85414032')
 GROUP BY year
 ORDER BY year;
--- Total combinado 2021-2025: US$ 15,49 bi — item nº 1 do capítulo 85
--- (o maior código individual, 85423120, soma US$ 10,82 bi).
+-- Total combinado 2021-2025: US$ 15,49 bi — item nº 1 do capítulo 85.
+-- O maior código individual é o próprio 85414300 (US$ 11,63 bi, parte da
+-- série); o maior código individual FORA da série solar é o 85423120
+-- (processadores e controladores), com US$ 10,82 bi.
 
 -- 11) Top 10 NCM da via AÉREA (cruzamento via x NCM), com % do total aéreo
 SELECT ncm_codigo, substr(ncm_descricao, 1, 60) AS descricao,
@@ -115,3 +126,16 @@ ORDER BY SUM(fob_usd) DESC
 LIMIT 5;
 -- Resultado: posição 8542 (circuitos integrados) = 39,9% do aéreo;
 -- posição 8517 (aparelhos telefônicos e partes) = 27,6% do aéreo.
+
+-- 13) Partes de telefonia — SÉRIE COMBINADA (quebra de código SH2022)
+-- Até 2021, as partes de aparelhos telefônicos estavam principalmente no
+-- 85177099 (US$ 2,66 bi no período, concentrado em 2021-2022); a partir de
+-- 2022 o código sucessor é o 85177900 (US$ 7,51 bi). Somados, formam o 3º
+-- item do capítulo no acumulado 2021-2025.
+SELECT year, ROUND(SUM(fob_usd) / 1e9, 2) AS fob_bi_usd
+FROM imp_ncm
+WHERE ncm_codigo IN ('85177900', '85177099')
+GROUP BY year
+ORDER BY year;
+-- Total combinado 2021-2025: US$ 10,17 bi (atrás apenas da série combinada
+-- de painéis solares, US$ 15,49 bi, e do 85423120, US$ 10,82 bi).
